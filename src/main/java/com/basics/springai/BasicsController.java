@@ -11,10 +11,12 @@ public class BasicsController {
 
 	private final ChatClient chatClient;
 	private final OrderTools orderTools;
+	private final OrderAgent orderAgent;
 
-	public BasicsController(ChatClient.Builder chatClientBuilder, OrderTools orderTools) {
+	public BasicsController(ChatClient.Builder chatClientBuilder, OrderTools orderTools, OrderAgent orderAgent) {
 		this.chatClient = chatClientBuilder.build();
 		this.orderTools = orderTools;
+		this.orderAgent = orderAgent;
 	}
 
 	@GetMapping("/api/chat")
@@ -44,6 +46,11 @@ public class BasicsController {
 				//.tools(orderTools)
 				.call()
 				.entity(CustomerRequest.class);
+	}
+
+	@GetMapping("/api/agent")
+	public String agent(@RequestParam String message) {
+		return orderAgent.answerOrder(message);
 	}
 
 	public enum Topic{
